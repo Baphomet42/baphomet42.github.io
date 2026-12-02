@@ -832,6 +832,11 @@
             "name": "Aurora",
             "description": "2026",
             "url": "http://textures.minecraft.net/texture/7c418dfbd37412a55e9f1425c9807a591ad10cf71b1edb576a587be9114c277f"
+        },
+        {
+            "name": "Snow Golem",
+            "description": "2026",
+            "url": "http://textures.minecraft.net/texture/8ceca07cadf7ab8ece2cb9506f440ea3c69c28f6e0aec1c01b7c0e995ab40295"
         }
     ]
 }
