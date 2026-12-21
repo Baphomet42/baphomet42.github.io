@@ -3,7 +3,9 @@
 
 **DON'T PANIC**
 
-https://baphomet42.github.io/
+Main URL: https://www.baphomethlabs.com
+
+GitHub URL: https://baphomet42.github.io
 
 ----------------------------------------------------------------
 
