@@ -6,9 +6,9 @@
     --section-clickable-press: #66666699;
     --header-borders: var(--accent-color);
 
-    --parallax-home: url(https://steamuserimages-a.akamaihd.net/ugc/782986633776353161/7EB88A5CEBDF6B8A8B1A8DE37A8F2C65101DC14F/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false);
-    --parallax-agartha: url(https://steamuserimages-a.akamaihd.net/ugc/2470862070662434079/CF4646244724DE85E95ED3E98FEC1F7E5ED8F38B/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false);
-    --parallax-unknown: url(https://callofdutymaps.com/wp-content/uploads/kinodertoten45.jpg);
+    --parallax-home: url(/group935/assets/background_home.jpg); /* https://steamuserimages-a.akamaihd.net/ugc/782986633776353161/7EB88A5CEBDF6B8A8B1A8DE37A8F2C65101DC14F/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false */
+    --parallax-agartha: url(/group935/assets/background_agartha.jpg); /* https://steamuserimages-a.akamaihd.net/ugc/2470862070662434079/CF4646244724DE85E95ED3E98FEC1F7E5ED8F38B/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false */
+    --parallax-unknown: url(/group935/assets/background_unknown.jpg); /* https://callofdutymaps.com/wp-content/uploads/kinodertoten45.jpg */
     --parallax-background: var(--parallax-unknown);
 
     --accent-text-ultimis: #FF5555;

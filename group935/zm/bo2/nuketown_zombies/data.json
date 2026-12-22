@@ -1,7 +1,7 @@
 {
     "id": "bo2/nuketown_zombies",
     "name": "Nuketown Zombies",
-    "background": "https://callofdutymaps.com/wp-content/uploads/zombiesnuketown24.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/zombiesnuketown24.jpg"},
     "style": "victis",
     "rev": 2,
     "related_maps": ["bo4/alpha_omega"],

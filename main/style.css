@@ -10,18 +10,27 @@ h1 {
 }
 
 .main-title {
-    margin: 0;
-    padding: 0;
     margin-left: 5rem;
+    margin-right: 1rem;
     text-align: left;
     color: var(--jigsaw-white);
     font-family: var(--font-sans);
+}
+
+.main-button {
+    margin-left: 1rem;
+    margin-right: 5rem;
+    text-align: right;
 }
 
 @media only screen and (max-width: 55rem) {
 
     .main-title {
         margin-left: 1rem;
+    }
+    
+    .main-button {
+        margin-right: 1rem;
     }
 
 }

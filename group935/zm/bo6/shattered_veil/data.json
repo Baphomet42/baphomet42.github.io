@@ -1,11 +1,13 @@
 {
     "id": "bo6/shattered_veil",
     "name": "Shattered Veil",
-    "background": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/patchnotes/body/bo6/zm/season03/BO6_S3_ZM_Mansion_01v3.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/patchnotes/body/bo6/zm/season03/BO6_S3_ZM_Mansion_01v3.jpg"},
     "style": "dark_aether",
     "rev": 2,
     "wip": true,
-    "maps": [{"img": "assets/maps.jpg", "link": "https://callofduty.fandom.com/wiki/Shattered_Veil?file=ShatteredVeil+Mansion+MiniMap+BO6.png"}],
+    "maps": [
+        {"img": "assets/maps.jpg", "link": "https://callofduty.fandom.com/wiki/Shattered_Veil?file=ShatteredVeil+Mansion+MiniMap+BO6.png"}
+    ],
     "sections" : [
         {
             "header": "Map Features",

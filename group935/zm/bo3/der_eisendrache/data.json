@@ -1,7 +1,7 @@
 {
     "id": "bo3/der_eisendrache",
     "name": "Der Eisendrache",
-    "background": "https://callofdutymaps.com/wp-content/uploads/dereisendracheloadscreen.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/dereisendracheloadscreen.jpg"},
     "style": "primis",
     "rev": 2,
     "sections" : [

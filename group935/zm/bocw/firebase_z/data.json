@@ -1,13 +1,13 @@
 {
     "id": "bocw/firebase_z",
     "name": "Firebase Z",
-    "background": "https://callofdutymaps.com/wp-content/uploads/firebase-z-10.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/firebase-z-10.jpg"},
     "style": "dark_aether",
     "rev": 2,
     "wip": true,
     "maps": [
-        {"img": "https://callofdutymaps.com/wp-content/uploads/firebase-z-village-minimap.png", "link": "https://callofdutymaps.com/zombies/firebase-z/"},
-        {"img": "https://callofdutymaps.com/wp-content/uploads/firebase-z-outpost-minimap.png", "link": "https://callofdutymaps.com/zombies/firebase-z/"}
+        {"img": "assets/map1.png", "link": "https://callofdutymaps.com/wp-content/uploads/firebase-z-village-minimap.png"},
+        {"img": "assets/map2.png", "link": "https://callofdutymaps.com/wp-content/uploads/firebase-z-outpost-minimap.png"}
     ],
     "sections" : [
     ]

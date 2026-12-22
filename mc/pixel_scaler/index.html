@@ -6,10 +6,10 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/main/style.css">
     <link rel="stylesheet" href="/mc/style.css">
-    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
-    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
     <title>Pixel Scaler | BaphomethLabs</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
     <script src="/template/data-include.js"></script>
 </head>
 <body>
@@ -92,7 +92,7 @@
             width = inputWidth * scale
 
             let lbl = scale
-            if(width>-1 && height >-1)
+            if (width>-1 && height >-1)
                 lbl += ' ('+width+'&#8203;x&#8203;'+height+')'
             document.getElementById('scale-label').innerHTML = lbl
         }
@@ -105,7 +105,7 @@
             const file = event.target.files[0]
             let valid = false
 
-            if(file && file.type === 'image/png') {
+            if (file && file.type === 'image/png') {
                 valid = true
                 imgName = file.name
 
@@ -118,7 +118,7 @@
                 fr.readAsDataURL(file)
             }
 
-            if(!valid) {
+            if (!valid) {
                 document.getElementById('file-label').innerHTML = 'File must be a PNG'
                 inputHeight = -1
                 inputWidth = -1
@@ -137,9 +137,9 @@
         function submit() {
             let valid = false
             let lbl = ''
-            if(inputWidth<0 || inputHeight<0 || width<0 || height<0)
+            if (inputWidth<0 || inputHeight<0 || width<0 || height<0)
                 lbl = 'No PNG file selected'
-            else if(width>4096 || height>4096 || scale<1)
+            else if (width>4096 || height>4096 || scale<1)
                 lbl = 'New image cannot be larger than 4096x4096'
             else {
                 valid = true
@@ -148,27 +148,27 @@
 
             document.getElementById('img-span').innerHTML = ''
             downloadLink = document.createElement('a')
-            if(valid) {
+            if (valid) {
                 const canvas = document.getElementById('canvas')
                 canvas.width = width
                 canvas.height = height
                 const ctx = canvas.getContext('2d', { willReadFrequently: true })
                 ctx.imageSmoothingEnabled = false
 
-                ctx.drawImage(img,0,0)
-                const originalImageData = ctx.getImageData(0,0,inputWidth,inputHeight)
-                const scaledImageData = ctx.createImageData(width,height)
+                ctx.drawImage(img, 0, 0)
+                const originalImageData = ctx.getImageData(0, 0, inputWidth, inputHeight)
+                const scaledImageData = ctx.createImageData(width, height)
 
-                for(let y = 0; y < inputHeight; y++) {
-                    for(let x = 0; x < inputWidth; x++) {
+                for (let y = 0; y < inputHeight; y++) {
+                    for (let x = 0; x < inputWidth; x++) {
                         const index = (y * inputWidth + x) * 4
                         const r = originalImageData.data[index]
                         const g = originalImageData.data[index + 1]
                         const b = originalImageData.data[index + 2]
                         const a = originalImageData.data[index + 3]
 
-                        for(let dy = 0; dy < scale; dy++) {
-                            for(let dx = 0; dx < scale; dx++) {
+                        for (let dy = 0; dy < scale; dy++) {
+                            for (let dx = 0; dx < scale; dx++) {
                                 const scaledIndex = ((y * scale + dy) * width + (x * scale + dx)) * 4
                                 scaledImageData.data[scaledIndex] = r
                                 scaledImageData.data[scaledIndex + 1] = g
@@ -178,7 +178,7 @@
                         }
                     }
                 }
-                ctx.putImageData(scaledImageData,0,0)
+                ctx.putImageData(scaledImageData, 0, 0)
 
                 downloadLink.href = canvas.toDataURL('image/png')
                 downloadLink.download = imgName

@@ -1,11 +1,13 @@
 {
     "id": "bo6/reckoning",
     "name": "Reckoning",
-    "background": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/bo6/season-05/BO6-S05-ANNOUNCEMENT-022.webp",
+    "background": {"img": "assets/background.jpg", "link": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/bo6/season-05/BO6-S05-ANNOUNCEMENT-022.webp"},
     "style": "dark_aether",
     "rev": 2,
     "wip": true,
-    "maps": [{"img": "assets/maps.jpg", "link": ""}],
+    "maps": [
+        {"img": "assets/maps.jpg", "link": ""}
+    ],
     "sections" : [
         {
             "header": "Map Features",

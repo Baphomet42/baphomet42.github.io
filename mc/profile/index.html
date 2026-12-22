@@ -6,10 +6,10 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/main/style.css">
     <link rel="stylesheet" href="/mc/style.css">
-    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
-    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
     <title>Profile Resolver | BaphomethLabs</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
     <script src="/template/data-include.js"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
                             </select>
                         </td>
                         <td class="card-wrap-third card-wrap-third-big">
-                            <input id="input-box" onkeydown="if(event.key==='Enter') submit();" class="large-input" style="font-size:large"/>
+                            <input id="input-box" onkeydown="if (event.key==='Enter') submit();" class="large-input" style="font-size:large"/>
                         </td>
                         <td class="card-wrap-third card-wrap-third-small">
                             <button class="button" onClick="submit()" style="font-size:x-large">Search</button>
@@ -114,9 +114,9 @@
         const apiServer = 'https://silcrow-209748932377.us-central1.run.app/api'
 
         function convertUrlHttps(url) {
-            if(typeof url !== 'string')
+            if (typeof url !== 'string')
                 return null
-            if(url.startsWith('http:'))
+            if (url.startsWith('http:'))
                 return 'https:' + url.substring(5)
             return url
         }
@@ -141,7 +141,7 @@
             const searchInput = document.getElementById('input-box').value.trim()
             let searchModeName = 'username'
             let uuidMode = false
-            if(document.getElementById('input-type').value === 'uuid') {
+            if (document.getElementById('input-type').value === 'uuid') {
                 searchModeName = 'UUID'
                 uuidMode = true
             }
@@ -158,7 +158,7 @@
                     if (profileResponse.ok) {
                         const profileData = await profileResponse.json()
                         try {
-                            if(profileData && typeof profileData === "object" && !Array.isArray(profileData))
+                            if (profileData && typeof profileData === "object" && !Array.isArray(profileData))
                                 accessedApi = true
                         } catch {}
 
@@ -167,11 +167,11 @@
                             lbl = 'Failed to parse profile UUID'
 
                             let uuid = profileData.id
-                            if(uuid.length===32) {
-                                uuid = uuid.substring(0,8)+'-'+uuid.substring(8,12)+'-'+uuid.substring(12,16)+'-'+uuid.substring(16,20)+'-'+uuid.substring(20,32)
+                            if (uuid.length===32) {
+                                uuid = uuid.substring(0, 8)+'-'+uuid.substring(8, 12)+'-'+uuid.substring(12, 16)+'-'+uuid.substring(16, 20)+'-'+uuid.substring(20, 32)
                             }
 
-                            if(uuid.length===36 && uuid[8]==='-' && uuid[13]==='-' && uuid[18]==='-' && uuid[23]==='-') {
+                            if (uuid.length===36 && uuid[8]==='-' && uuid[13]==='-' && uuid[18]==='-' && uuid[23]==='-') {
                                 success = true
                                 lbl = 'Failed to fetch skin properties'
 
@@ -180,27 +180,27 @@
                                 profileCompound += 'name:"' + profileData.name + '",'
                                 profileCompound += 'id:'
 
-                                let arr = [0,0,0,0]
-                                let uuidHex = uuid.substring(0,8)
-                                    + uuid.substring(9,13)
-                                    + uuid.substring(14,18)
-                                    + uuid.substring(19,23)
-                                    + uuid.substring(24,36)
-                                for(let i=0; i<4; i++) {
-                                    arr[i] = parseInt(uuidHex.substring(i*8,i*8+8), 16)
-                                    if(arr[i]>2147483647) {
+                                let arr = [0, 0, 0, 0]
+                                let uuidHex = uuid.substring(0, 8)
+                                    + uuid.substring(9, 13)
+                                    + uuid.substring(14, 18)
+                                    + uuid.substring(19, 23)
+                                    + uuid.substring(24, 36)
+                                for (let i = 0; i < 4; i++) {
+                                    arr[i] = parseInt(uuidHex.substring(i * 8, i * 8 + 8), 16)
+                                    if (arr[i] > 2147483647) {
                                         arr[i] -= 2147483648
                                         arr[i] += -2147483648
                                     }
                                 }
-                                profileCompound += '[I;'+arr[0]+','+arr[1]+','+arr[2]+','+arr[3]+']'
+                                profileCompound += '[I;' + arr[0] + ',' + arr[1] + ',' + arr[2] + ',' + arr[3] + ']'
 
                                 try {
                                     if (profileData.properties && Array.isArray(profileData.properties) && profileData.properties.length === 1) {
 
                                         let propertiesEntry = profileData.properties[0]
 
-                                        if(propertiesEntry.name && propertiesEntry.name === 'textures' && propertiesEntry.value && typeof propertiesEntry.value === 'string') {
+                                        if (propertiesEntry.name && propertiesEntry.name === 'textures' && propertiesEntry.value && typeof propertiesEntry.value === 'string') {
                                             const propertiesDecoded = atob(propertiesEntry.value)
                                             const propertiesData = JSON.parse(propertiesDecoded)
                                             if (propertiesData.textures && propertiesData.textures.SKIN && propertiesData.textures.SKIN.url) {
@@ -235,10 +235,10 @@
                     }
                 } catch {}
 
-                if(lbl === '') {
-                    if(!accessedApi)
+                if (lbl === '') {
+                    if (!accessedApi)
                         lbl = 'Failed to access skin server proxy'
-                    else if(!success)
+                    else if (!success)
                         lbl = 'Failed to fetch ' + searchModeName + ': ' + searchInput
                 }
             }

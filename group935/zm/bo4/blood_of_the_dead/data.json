@@ -1,7 +1,7 @@
 {
     "id": "bo4/blood_of_the_dead",
     "name": "Blood of the Dead",
-    "background": "https://callofdutymaps.com/wp-content/uploads/bloodofthedead5.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/bloodofthedead5.jpg"},
     "style": "aether",
     "rev": 2,
     "related_maps": ["bo2/mob_of_the_dead"],

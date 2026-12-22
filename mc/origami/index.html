@@ -6,11 +6,11 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/main/style.css">
     <link rel="stylesheet" href="/mc/style.css">
-    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
-    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
     <title>Origami | BaphomethLabs</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf/dist/jspdf.umd.min.js" defer></script>
     <script src="/template/data-include.js"></script>
 </head>
 <body>
@@ -81,7 +81,7 @@
                             <label for="username-input">Username:</label>
                         </td>
                         <td class="card-wrap-third">
-                            <input id="username-input" onkeydown="if(event.key==='Enter') submitAndScroll();" class="large-input" style="font-size:large"/>
+                            <input id="username-input" onkeydown="if (event.key==='Enter') submitAndScroll();" class="large-input" style="font-size:large"/>
                         </td>
                         <td class="card-wrap-third">
                             <span id="username-label"></span>
@@ -263,7 +263,7 @@
         function setSkinSource(source) {
             document.getElementById('skin-source-file-mode').style.display = "none"
             document.getElementById('skin-source-username-mode').style.display = "none"
-            if(source === "username")
+            if (source === "username")
                 document.getElementById('skin-source-username-mode').style.display = ""
             else
                 document.getElementById('skin-source-file-mode').style.display = ""
@@ -273,9 +273,9 @@
             document.getElementById('cape-source-file-mode').style.display = "none"
             document.getElementById('cape-source-username-mode').style.display = "none"
             document.getElementById('cape-source-preset-mode').style.display = "none"
-            if(source === "username")
+            if (source === "username")
                 document.getElementById('cape-source-username-mode').style.display = ""
-            else if(source === "preset")
+            else if (source === "preset")
                 document.getElementById('cape-source-preset-mode').style.display = ""
             else
                 document.getElementById('cape-source-file-mode').style.display = ""
@@ -327,7 +327,7 @@
                 }
 
                 let lbl = ''
-                if(optionCount === 0)
+                if (optionCount === 0)
                     lbl = '<span class="error">Failed to fetch cape presets</span>'
                 document.getElementById('cape-preset-label').innerHTML = lbl
 
@@ -339,9 +339,9 @@
         }
 
         function convertUrlHttps(url) {
-            if(typeof url !== 'string')
+            if (typeof url !== 'string')
                 return null
-            if(url.startsWith('http:'))
+            if (url.startsWith('http:'))
                 return 'https:' + url.substring(5)
             return url
         }
@@ -397,7 +397,7 @@
             document.getElementById('file-label').innerHTML = ''
             document.getElementById('file-input').value = ''
 
-            if(file && file.type === 'image/png') {
+            if (file && file.type === 'image/png') {
                 valid = true
                 selectedSkinFileName = file.name
 
@@ -410,7 +410,7 @@
                 fr.readAsDataURL(file)
             }
 
-            if(!valid) {
+            if (!valid) {
                 document.getElementById('file-label').innerHTML = 'File must be a '+skinSizes+' PNG'
             }
 
@@ -424,7 +424,7 @@
             document.getElementById('file-cape-label').innerHTML = ''
             document.getElementById('file-cape-input').value = ''
 
-            if(file && file.type === 'image/png') {
+            if (file && file.type === 'image/png') {
                 valid = true
                 selectedCapeFileName = file.name
 
@@ -437,7 +437,7 @@
                 fr.readAsDataURL(file)
             }
 
-            if(!valid) {
+            if (!valid) {
                 document.getElementById('file-cape-label').innerHTML = 'File must be a '+capeSizes+' PNG'
             }
 
@@ -445,7 +445,7 @@
 
         selectedSkinFileImg.onload = function() {
             document.getElementById('file-label').innerHTML = ''
-            if(testValidSkinSize(selectedSkinFileImg.width,selectedSkinFileImg.height)) {
+            if (testValidSkinSize(selectedSkinFileImg.width, selectedSkinFileImg.height)) {
                 document.getElementById('file-label').innerHTML = selectedSkinFileName+' ('+selectedSkinFileImg.width+'&#8203;x&#8203;'+selectedSkinFileImg.height+')'
             }
             else {
@@ -455,7 +455,7 @@
 
         selectedCapeFileImg.onload = function() {
             document.getElementById('file-cape-label').innerHTML = ''
-            if(testValidCapeSize(selectedCapeFileImg.width,selectedCapeFileImg.height)) {
+            if (testValidCapeSize(selectedCapeFileImg.width, selectedCapeFileImg.height)) {
                 document.getElementById('file-cape-label').innerHTML = selectedCapeFileName+' ('+selectedCapeFileImg.width+'&#8203;x&#8203;'+selectedCapeFileImg.height+')'
             }
             else {
@@ -525,26 +525,26 @@
                 const skinMode = document.getElementById('skin-source').value
                 const capeMode = document.getElementById('cape-source').value
 
-                if(skinMode === 'file') {
-                    if(!testValidSkinSize(selectedSkinFileImg.width,selectedSkinFileImg.height))
+                if (skinMode === 'file') {
+                    if (!testValidSkinSize(selectedSkinFileImg.width, selectedSkinFileImg.height))
                         lbl = 'Skin must be a '+skinSizes+' PNG'
                     else {
                         skinValid = true
                         outputFileName = selectedSkinFileName
-                        if(outputFileName.endsWith(".png") && outputFileName.length > 4)
-                            outputFileName = outputFileName.substring(0,outputFileName.length - 4)
+                        if (outputFileName.endsWith(".png") && outputFileName.length > 4)
+                            outputFileName = outputFileName.substring(0, outputFileName.length - 4)
                         imgSkin = selectedSkinFileImg
                         slim = document.getElementById('model').value === 'slim'
                     }
                 }
-                else if(skinMode === 'username') {
+                else if (skinMode === 'username') {
                     usernameMode = true
                     let username = ''
                     let accessedApi = false
 
                     try {
                         username = document.getElementById('username-input').value.trim()
-                        if(username === '') {
+                        if (username === '') {
                             lbl = 'Enter a username'
                         }
                         else if (/^[A-Za-z0-9_]+$/.test(username)) {
@@ -554,7 +554,7 @@
                                 if (propertiesResponse.ok) {
                                     const propertiesData = await propertiesResponse.json()
                                     try {
-                                        if(propertiesData && typeof propertiesData === "object" && !Array.isArray(propertiesData))
+                                        if (propertiesData && typeof propertiesData === "object" && !Array.isArray(propertiesData))
                                             accessedApi = true
                                     } catch {}
 
@@ -563,10 +563,10 @@
                                         const model = propertiesData.textures.SKIN.metadata?.model // optional
                                         const capeUrl = convertUrlHttps(propertiesData.textures.CAPE?.url) // optional
 
-                                        if(model === 'slim')
+                                        if (model === 'slim')
                                             slim = true
 
-                                        if(skinUrl) {
+                                        if (skinUrl) {
                                             try {
                                                 const parsedUrl = new URL(skinUrl)
                                                 if (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") {
@@ -587,8 +587,8 @@
                                                                         URL.revokeObjectURL(objectUrl)
                                                                         resolve(true)
 
-                                                                        if (!testValidSkinSize(imgSkin.width,imgSkin.height))
-                                                                            lbl = 'Skin must be a '+skinSizes+' PNG'
+                                                                        if (!testValidSkinSize(imgSkin.width, imgSkin.height))
+                                                                            lbl = 'Skin must be a ' + skinSizes + ' PNG'
                                                                         else
                                                                             skinValid = true
                                                                     }
@@ -605,7 +605,7 @@
                                             } catch {}
                                         }
 
-                                        if(capeUrl) {
+                                        if (capeUrl) {
                                             fetchedProfileCapeExists = true
                                             try {
                                                 const parsedUrl = new URL(capeUrl)
@@ -648,10 +648,10 @@
                         }
                     } catch {}
 
-                    if(lbl === '') {
-                        if(!accessedApi)
+                    if (lbl === '') {
+                        if (!accessedApi)
                             lbl = 'Failed to access skin server proxy'
-                        else if(!skinValid)
+                        else if (!skinValid)
                             lbl = 'Failed to fetch username: ' + username
                     }
 
@@ -661,9 +661,9 @@
                     lbl = 'Failed to determine skin source'
                 }
 
-                if(skinValid) {
-                    if(capeMode === 'file') {
-                        if(selectedCapeFileSet && !testValidCapeSize(selectedCapeFileImg.width,selectedCapeFileImg.height))
+                if (skinValid) {
+                    if (capeMode === 'file') {
+                        if (selectedCapeFileSet && !testValidCapeSize(selectedCapeFileImg.width, selectedCapeFileImg.height))
                             lbl = 'Cape must be a '+capeSizes+' PNG'
                         else {
                             capeValid = true
@@ -671,14 +671,14 @@
                             imgCape = selectedCapeFileImg
                         }
                     }
-                    else if(capeMode === 'username') {
-                        if(usernameMode) {
-                            if(fetchedProfileCapeExists) {
-                                if (!testValidCapeSize(fetchedProfileCapeImg.width,fetchedProfileCapeImg.height))
+                    else if (capeMode === 'username') {
+                        if (usernameMode) {
+                            if (fetchedProfileCapeExists) {
+                                if (!testValidCapeSize(fetchedProfileCapeImg.width, fetchedProfileCapeImg.height))
                                     lbl = 'Cape must be a '+capeSizes+' PNG'
                                 else {
                                     capeValid = true
-                                    hasCape =  true
+                                    hasCape = true
                                     imgCape = fetchedProfileCapeImg
                                 }
                             }
@@ -692,9 +692,9 @@
                             hasCape = false
                         }
                     }
-                    else if(capeMode === 'preset') {
+                    else if (capeMode === 'preset') {
                         const url = document.getElementById('cape-preset-input').value
-                        if(url === 'none') {
+                        if (url === 'none') {
                             capeValid = true
                             hasCape = false
                         }
@@ -722,7 +722,7 @@
                                                         URL.revokeObjectURL(objectUrl)
                                                         resolve(true)
 
-                                                        if (!testValidCapeSize(imgCape.width,imgCape.height))
+                                                        if (!testValidCapeSize(imgCape.width, imgCape.height))
                                                             lbl = 'Cape must be a '+capeSizes+' PNG'
                                                         else {
                                                             capeValid = true
@@ -741,7 +741,7 @@
                                 }
                             } catch {}
 
-                            if(!capeValid && lbl === '') {
+                            if (!capeValid && lbl === '') {
                                 lbl = 'Failed to fetch preset cape: ' + document.getElementById('cape-preset-input').selectedOptions[0].text
                             }
 
@@ -753,10 +753,10 @@
                     }
                 }
 
-                if(lbl === '' && !(skinValid && capeValid))
+                if (lbl === '' && !(skinValid && capeValid))
                     lbl = 'Failed to validate inputs'
 
-                if(skinValid && capeValid) {
+                if (skinValid && capeValid) {
                     await labelAndLog('button-label', 'Loading skin...')
 
                     console.log('Skin size: '+imgSkin.width+'x'+imgSkin.height)
@@ -839,7 +839,7 @@
                             newImg.onload = () => resolve(newImg)
                             newImg.src = oldSkinResizeCanvas.toDataURL('image/png')
                         })
-                    }       
+                    }
 
                     const inputWidth = imgSkin.width
                     const inputHeight = imgSkin.height
@@ -978,7 +978,7 @@
                                 const r = (argb >> 16) & 0xFF
                                 const g = (argb >> 8) & 0xFF
                                 const b = argb & 0xFF
-                                canvasCtx.fillStyle = `rgba(${r},${g},${b},${a})`
+                                canvasCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a})`
                                 canvasCtx.fillRect(0, 0, outputW, outputH)
                             }
 
@@ -1042,7 +1042,7 @@
                         if (fold.type === 'rect') {
                             if (fold.x === undefined || fold.y === undefined || fold.width === undefined || fold.height === undefined)
                                 throw 'Invalid \'rect\' fold type to register'
-                            
+
                             foldsList.push({
                                 type: "rect",
                                 dashed: thisDashed,
@@ -1178,7 +1178,7 @@
                         else if (fold.type === 'line') {
                             if (fold.x === undefined || fold.y === undefined || fold.dx === undefined || fold.dy === undefined)
                                 throw 'Invalid \'line\' fold type to register'
-                            
+
                             foldsList.push({
                                 type: "line",
                                 dashed: thisDashed,
@@ -1323,13 +1323,13 @@
                     // Left Leg
                     skinSections.push(drawSection(canvasSkin, [
                         { input: { x: 16, y: 52, dx: 4, dy: 12 }, output: { x: x_offset+tab_small_size*pixelScale, y: y_offset+4*pixelScale },
-                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1  } },
+                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1 } },
                         { input: { x: 20, y: 52, dx: 4, dy: 12 }, output: { x: x_offset+tab_small_size*pixelScale+4*pixelScale, y: y_offset+4*pixelScale },
-                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1  } },
+                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1 } },
                         { input: { x: 24, y: 52, dx: 4, dy: 12 }, output: { x: x_offset+tab_small_size*pixelScale+8*pixelScale, y: y_offset+4*pixelScale },
-                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1  } },
+                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1 } },
                         { input: { x: 28, y: 52, dx: 4, dy: 12 }, output: { x: x_offset+tab_small_size*pixelScale+12*pixelScale, y: y_offset+4*pixelScale },
-                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1  } },
+                            background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1 } },
                         { input: { x: 20, y: 48, dx: 4, dy: 4 }, output: { x: x_offset+(tab_small_size+4)*pixelScale, y: y_offset },
                             background: "0xFF000000", layer: { dx: -16, scale: offset_3d_all ? ((8+.25)/8) : 1 } },
                         { input: { x: 24, y: 48, dx: 4, dy: -4 }, output: { x: x_offset+(tab_small_size+4)*pixelScale, y: y_offset+16*pixelScale },
@@ -1347,17 +1347,17 @@
                     // Cape
                     if (hasCape) {
                         skinSections.push(drawSection(canvasCape, [
-                            {  file:"cape", input: { x: 0, y: 1, dx: 1, dy: 16 }, output: { x: x_offset+tab_size*pixelScale, y: y_offset+1*pixelScale },
+                            { file:"cape", input: { x: 0, y: 1, dx: 1, dy: 16 }, output: { x: x_offset+tab_size*pixelScale, y: y_offset+1*pixelScale },
                                 background: "0xFF000000" },
-                            {  file:"cape", input: { x: 1, y: 1, dx: 10, dy: 16 }, output: { x: x_offset+tab_size*pixelScale+1*pixelScale, y: y_offset+1*pixelScale },
+                            { file:"cape", input: { x: 1, y: 1, dx: 10, dy: 16 }, output: { x: x_offset+tab_size*pixelScale+1*pixelScale, y: y_offset+1*pixelScale },
                                 background: "0xFF000000" },
-                            {  file:"cape", input: { x: 11, y: 1, dx: 1, dy: 16 }, output: { x: x_offset+tab_size*pixelScale+11*pixelScale, y: y_offset+1*pixelScale },
+                            { file:"cape", input: { x: 11, y: 1, dx: 1, dy: 16 }, output: { x: x_offset+tab_size*pixelScale+11*pixelScale, y: y_offset+1*pixelScale },
                                 background: "0xFF000000" },
-                            {  file:"cape", input: { x: 12, y: 1, dx: 10, dy: 16 }, output: { x: x_offset+tab_size*pixelScale+12*pixelScale, y: y_offset+1*pixelScale },
+                            { file:"cape", input: { x: 12, y: 1, dx: 10, dy: 16 }, output: { x: x_offset+tab_size*pixelScale+12*pixelScale, y: y_offset+1*pixelScale },
                                 background: "0xFF000000" },
-                            {  file:"cape", input: { x: 1, y: 0, dx: 10, dy: 1 }, output: { x: x_offset+(tab_size+1)*pixelScale, y: y_offset },
+                            { file:"cape", input: { x: 1, y: 0, dx: 10, dy: 1 }, output: { x: x_offset+(tab_size+1)*pixelScale, y: y_offset },
                                 background: "0xFF000000" },
-                            {  file:"cape", input: { x: 11, y: 0, dx: 10, dy: -1 }, output: { x: x_offset+(tab_size+1)*pixelScale, y: y_offset+17*pixelScale },
+                            { file:"cape", input: { x: 11, y: 0, dx: 10, dy: -1 }, output: { x: x_offset+(tab_size+1)*pixelScale, y: y_offset+17*pixelScale },
                                 background: "0xFF000000" },
                         ]))
                         registerSectionFolds([
@@ -1461,7 +1461,7 @@
                     let sectionNum = 0
                     for (const section of skinSections) {
                         if (x + section.width + pageMarginX > outputWidth) {
-                            if(pageMarginX + section.width + pageMarginX > outputWidth) {
+                            if (pageMarginX + section.width + pageMarginX > outputWidth) {
                                 throw "pixelScaleInput '"+pixelScaleInput+"' too high for outputWidth '"+outputWidth+"'"
                             }
                             x = pageMarginX
@@ -1470,7 +1470,7 @@
                         }
 
                         if (y + section.height + pageMarginY > outputHeight) {
-                            if(pageMarginY + section.height + pageMarginY > outputHeight) {
+                            if (pageMarginY + section.height + pageMarginY > outputHeight) {
                                 throw "pixelScaleInput '"+pixelScaleInput+"' too high for outputHeight '"+outputHeight+"'"
                             }
                             pageSections.push(currentPage)
@@ -1521,7 +1521,7 @@
 
                     function drawAlignedDottedLine(ctx, dir, dashed, x1, y1, x2, y2) {
                         const isVertical = Math.abs(x2 - x1) < Math.abs(y2 - y1)
-                        if(isVertical != dir)
+                        if (isVertical != dir)
                             return
 
                         if (x1 === x2 && y1 === y2)
@@ -1531,12 +1531,12 @@
                             return
 
                         // make sure dash colors always go same direction
-                        if(y1 === y2 && x2 < x1) {
+                        if (y1 === y2 && x2 < x1) {
                             let temp = x2
                             x2 = x1
                             x1 = temp
                         }
-                        if(x1 === x2 && y2 < y1) {
+                        if (x1 === x2 && y2 < y1) {
                             let temp = y2
                             y2 = y1
                             y1 = temp
@@ -1714,7 +1714,7 @@
                     console.log('Generate function completed')
                 }
                 else {
-                    if(lbl === '')
+                    if (lbl === '')
                         await labelAndLog('button-label', 'Input error')
                     else
                         await labelAndLog('button-label', 'Inputs invalid: '+lbl)

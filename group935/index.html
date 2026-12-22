@@ -6,10 +6,10 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/group935/style.css">
     <link rel="stylesheet" href="/group935/style_home.css">
-    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
-    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
     <title>Group 935</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
     <script src="/template/data-include.js"></script>
     <style>
         :root {
@@ -57,7 +57,7 @@
             game += '<td class="game-td center" style="background-image: url(/group935/zm/'+value.id+'/icon.jpg)">'
             game += '</td>'
             game += '<td class="maps-td"><div class="maps-list-wrap-outer"><div class="maps-list-wrap"><table class="maps-list-table"><tr class="maps-row">'
-            
+
             $.each(value.maps, function (mapKey, mapVal) {
                 game += '<td class="map-td center">'
 
@@ -66,14 +66,14 @@
                 let mapButtonData = ''
                 let imgData = ''
 
-                if(mapVal.id) {
+                if (mapVal.id) {
                     linkData = '<a href="/group935/zm/'+mapVal.id+'" rel="noopener noreferrer">'
 
                     let mapOverlayData = ''
-                    if(mapVal.wip)
+                    if (mapVal.wip)
                         mapOverlayData = 'url(/assets/wip_banner.png), '
 
-                    if(!mapVal.img_alt)
+                    if (!mapVal.img_alt)
                         imgData = ' style="background-image: '+mapOverlayData+'url(/group935/zm/'+mapVal.id+'/assets/icon.jpg)"'
                     else
                         imgData = ' style="background-image: '+mapOverlayData+'url(/group935/zm/'+mapVal.id+'/assets/icon_'+mapVal.img_alt+'.jpg)"'
@@ -82,10 +82,10 @@
                     linkDataEnd = ''
                 }
 
-                if(mapVal.wip)
+                if (mapVal.wip)
                     mapButtonData += ' map-red'
 
-                if(mapVal.img)
+                if (mapVal.img)
                     imgData = ' style="background-image: url('+mapVal.img+')"'
 
                 game += linkData + '<div class="map-button-wrap"><div class="map-button'+mapButtonData+'"'+imgData+'>'

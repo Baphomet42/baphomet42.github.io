@@ -1,12 +1,14 @@
 {
     "id": "waw/der_riese",
     "name": "Der Riese",
-    "background": "https://callofdutymaps.com/wp-content/uploads/worldatwwarderriese43.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/worldatwwarderriese43.jpg"},
     "style": "ultimis",
     "rev": 2,
     "related_maps": ["bo3/the_giant"],
     "wip": true,
-    "maps": [{"img": "https://callofdutymaps.com/wp-content/uploads/derrieseloadscreen.jpg"}],
+    "maps": [
+        {"img": "assets/map1.png", "link": "https://callofdutymaps.com/wp-content/uploads/derrieseloadscreen.jpg"}
+    ],
     "sections" : [
         {
             "header": "Map Features",

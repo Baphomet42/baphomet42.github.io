@@ -1,10 +1,12 @@
 {
     "id": "bo6/citadelle_des_morts",
     "name": "Citadelle des Morts",
-    "background": "https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/blackops6/zombies/COD-BO6-RBZ-CITADELLE-TOUT.webp",
+    "background": {"img": "assets/background.jpg", "link": "https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/blackops6/zombies/COD-BO6-RBZ-CITADELLE-TOUT.webp"},
     "style": "dark_aether",
     "rev": 2,
-    "maps": [{"img": "assets/maps.jpg", "link": "https://callofduty.fandom.com/wiki/Citadelle_des_Morts?file=CitadelleDesMorts+MiniMap+BO6.png"}],
+    "maps": [
+        {"img": "assets/maps.jpg", "link": "https://callofduty.fandom.com/wiki/Citadelle_des_Morts?file=CitadelleDesMorts+MiniMap+BO6.png"}
+    ],
     "sections" : [
         {
             "header": "Map Features",

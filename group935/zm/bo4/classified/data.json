@@ -1,7 +1,7 @@
 {
     "id": "bo4/classified",
     "name": "Classified",
-    "background": "https://callofdutymaps.com/wp-content/uploads/classified11.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/classified11.jpg"},
     "style": "aether",
     "rev": 2,
     "related_maps": ["bo1/five"],

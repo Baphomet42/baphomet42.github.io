@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="/main/style.css">
     <link rel="stylesheet" href="/mc/style.css">
     <link rel="stylesheet" href="/mc/blackmarket/style.css">
-    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
-    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/71295013?v=4">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
     <title>Black Market | BaphomethLabs</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
     <script src="/template/data-include.js"></script>
     <style>
         :root {
@@ -32,7 +32,7 @@
                 <span class="item-subtitle">Data version: </span>
                 <select id="data-version" style="font-size:large" onchange="rebuildPage(this.value)"></select>
             </div></td>
-        
+
             <tr class="card-table-row" id="item-cards"></tr>
 
         </tr></table>
@@ -53,14 +53,14 @@
                 let select_inner = ""
 
                 $.each(data.versions, function (versions_i, version_data) {
-                    if(version_data.version === data.default_version)
+                    if (version_data.version === data.default_version)
                         default_found = true
                     version_num = version_data.version
 
                     select_inner += '<option value="'+version_data.version+'">'+version_data.label+'</option>'
                 })
 
-                if(default_found)
+                if (default_found)
                     version_num = data.default_version
 
                 let select_list = document.getElementById("data-version")
@@ -81,7 +81,7 @@
             item_cards_inner = ""
 
             $.each(data.versions, function (versions_i, version_data) {
-                if(version_data.version == ver) {
+                if (version_data.version == ver) {
                     $.each(version_data.items, function (key, value) {
                         let item = ''
                         item += '<td class="card-wrap-item">'
@@ -93,19 +93,19 @@
                         item += '<button onClick="copyText(' + i + ')" class="copy-button button">Copy</button>'
                         item += '</td>'
                         item += '<td class="item-cmd-wrap">'
-                        item += '<input type="text" readonly class="item-cmd" value="/summon item ~ ~ ~ {Item:' + value.item.replace(/"/g,"&quot;").replace(/\u00a7/g,"\\\\u00a7") + '}">'
+                        item += '<input type="text" readonly class="item-cmd" value="/summon item ~ ~ ~ {Item:' + value.item.replace(/"/g, "&quot;").replace(/\u00a7/g, "\\\\u00a7") + '}">'
                         item += '</td>'
                         item += '</tr></table>'
                         item += '</div>'
                         item += '</td>'
                         item_cards_inner += item
 
-                        item_cmd.push("/summon item ~ ~ ~ {Item:" + value.item.replace(/\u00a7/g,"\\\\u00a7") + "}")
+                        item_cmd.push("/summon item ~ ~ ~ {Item:" + value.item.replace(/\u00a7/g, "\\\\u00a7") + "}")
                         i++
                     })
                 }
             })
-            
+
             document.getElementById("item-cards").innerHTML = item_cards_inner
         }
     </script>

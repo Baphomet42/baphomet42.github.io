@@ -1,10 +1,12 @@
 {
     "id": "bo3/gorod_krovi",
     "name": "Gorod Krovi",
-    "background": "https://callofdutymaps.com/wp-content/uploads/gorodkrovi29.jpg",
+    "background": {"img": "assets/background.jpg", "link": "https://callofdutymaps.com/wp-content/uploads/gorodkrovi29.jpg"},
     "style": "primis",
     "rev": 2,
-    "maps": [{"img": "assets/map1.png"}],
+    "maps": [
+        {"img": "assets/map1.png"}
+    ],
     "sections" : [
         {
             "header": "Map Features",

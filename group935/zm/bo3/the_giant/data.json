@@ -5,7 +5,9 @@
     "style": "primis",
     "rev": 2,
     "related_maps": ["waw/der_riese"],
-    "maps": [{"img": "https://callofdutymaps.com/wp-content/uploads/thegiantloadscreen.jpg"}],
+    "maps": [
+        {"img": "assets/map1.png", "link": "https://callofdutymaps.com/wp-content/uploads/thegiantloadscreen.jpg"}
+    ],
     "sections" : [
         {
             "header": "Map Features",

@@ -158,6 +158,11 @@ ul {
     margin: 0;
 }
 
+.card-table-row-stable {
+    width: 100%;
+    margin: 0;
+}
+
 .card-wrap {
     border: 0;
     box-sizing: border-box;
@@ -282,14 +287,6 @@ ul {
     font-family: inherit;
 }
 
-.main-button {
-    margin: 0;
-    padding: 0;
-    margin-top: -1.5rem;
-    margin-right: 5rem;
-    float: right;
-}
-
 .rotatable {
     transform-origin: center center;
     transition: transform .25s ease;
@@ -406,10 +403,6 @@ ul {
     
     .card-wrap-third-big {
         width: 100%;
-    }
-    
-    .main-button {
-        margin-right: 1rem;
     }
 
 }
